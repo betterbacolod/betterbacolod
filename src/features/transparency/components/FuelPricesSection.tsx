@@ -346,16 +346,13 @@ export default function FuelPricesSection() {
         <div className="flex items-baseline justify-between gap-3 mb-2">
           <div>
             <h3 className="text-sm font-semibold text-gray-900">
-              Trend across {fuelData.stats.weeksTracked} weekly reports
+              Weekly price trend
             </h3>
             <p className="text-[11px] text-gray-500 tabular-nums">
               through {formatDateShort(latestEndIso)} · gaps mean no recorded
               price
             </p>
           </div>
-          <p className="text-[11px] text-gray-500 flex-shrink-0">
-            tap legend to toggle
-          </p>
         </div>
         <FuelPricesChart />
       </div>
