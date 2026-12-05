@@ -13,6 +13,7 @@ import {
   loadMarkdownContent,
   type MarkdownContent,
 } from '../lib/markdownLoader';
+import { serviceDocumentPath } from '../lib/serviceDocument';
 import { getTypographyTheme } from '../lib/typographyThemes';
 
 interface DocumentProps {
@@ -101,6 +102,7 @@ export default function Document({
     <>
       <SEO
         title={markdownContent.title || documentSlug}
+        url={documentSlug ? serviceDocumentPath(documentSlug) : undefined}
         description={
           markdownContent.description ||
           `Bacolod City government service information for ${documentSlug}`

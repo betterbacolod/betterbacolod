@@ -148,7 +148,10 @@ def main(xlsx_path: str) -> None:
             'stationsSurveyed': len(stations_in_latest),
         },
         'source': 'DOE Oil Industry Management Bureau',
-        'sourceUrl': 'https://www.doe.gov.ph/oil-monitor',
+        'sourceUrl': (
+            'https://doe.gov.ph/data-and-prices/liquid-fuels/'
+            'retail-pump-prices/visayas-pump-prices'
+        ),
         'contributor': 'Shiro_Oni',
         'lastUpdated': latest_week,
     }

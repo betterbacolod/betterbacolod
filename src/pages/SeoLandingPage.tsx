@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { Card, CardContent } from '../components/ui/Card';
@@ -7,6 +8,10 @@ import Section from '../components/ui/Section';
 import { Text } from '../components/ui/Text';
 import type { SeoGuide } from '../data/seoGuides';
 import { pageStructuredData } from '../data/siteMetadata';
+
+const FuelReportSummary = lazy(
+  () => import('../features/transparency/components/FuelReportSummary'),
+);
 
 function GuideLink({
   href,
@@ -61,6 +66,12 @@ export default function SeoLandingPage({ guide }: { guide: SeoGuide }) {
             <Heading>{guide.heading}</Heading>
             <Text className="text-gray-600 max-w-3xl mt-3">{guide.intro}</Text>
           </div>
+
+          {guide.path === '/bacolod-fuel-prices' && (
+            <Suspense fallback={null}>
+              <FuelReportSummary />
+            </Suspense>
+          )}
 
           <div className="grid gap-4 md:grid-cols-3 mb-8">
             {guide.primaryLinks.map((link) => (

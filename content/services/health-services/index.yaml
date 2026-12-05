@@ -1,0 +1,13 @@
+pages:
+  - name: 'Hospitals in Bacolod City'
+    slug: 'go-to-the-local-hospital-for-treatment-or-confinement'
+    description: 'Public and private hospital directory.'
+  - name: 'Health Programs in Bacolod City'
+    slug: 'join-health-programs-nutrition-dengue-control-tb-treatment'
+    description: 'Nutrition, dengue control, and TB treatment programs.'
+  - name: 'Free Check-ups, Medicines & Vaccines'
+    slug: 'get-free-check-ups-basic-medicines-and-vaccines'
+    description: 'Where to ask about primary care, medicines, and vaccination.'
+  - name: 'Maternal Care & Child Immunization'
+    slug: 'access-maternal-care-and-child-immunization'
+    description: 'Maternal health and childhood vaccination services.'

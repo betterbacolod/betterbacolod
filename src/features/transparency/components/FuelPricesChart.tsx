@@ -20,8 +20,6 @@ export const FUEL_COLORS: Record<string, string> = {
   Kerosene: '#ec4899',
 };
 
-type Snapshot = (typeof fuelData.snapshots)[number];
-
 const monthNames = [
   'Jan',
   'Feb',
@@ -43,18 +41,32 @@ const formatWeekLabel = (isoDate: string) => {
 
 export default function FuelPricesChart() {
   const fuelTypes = fuelData.filters.fuelTypes;
-  const weeks = [...fuelData.filters.weeks].reverse();
+  const weeks = new Set(fuelData.filters.weeks);
+  const oldest = fuelData.filters.weeks.at(-1);
+  if (oldest) {
+    for (
+      const day = new Date(`${oldest}T00:00:00Z`);
+      day.toISOString().slice(0, 10) <= fuelData.stats.latestWeek;
+      day.setUTCDate(day.getUTCDate() + 7)
+    )
+      weeks.add(day.toISOString().slice(0, 10));
+  }
+  const observed = new Map(
+    fuelData.snapshots
+      .filter((snapshot) => !snapshot.stale)
+      .map((snapshot) => [
+        `${snapshot.date}:${snapshot.fuelType}`,
+        snapshot.priceAvg,
+      ]),
+  );
 
-  const trendData = weeks.map((week) => {
-    const row: Record<string, number | string> = {
+  const trendData = [...weeks].sort().map((week) => {
+    const row: Record<string, number | string | null> = {
       week,
       label: formatWeekLabel(week),
     };
     for (const type of fuelTypes) {
-      const snap = fuelData.snapshots.find(
-        (s: Snapshot) => s.date === week && s.fuelType === type,
-      );
-      if (snap) row[type] = snap.priceAvg;
+      row[type] = observed.get(`${week}:${type}`) ?? null;
     }
     return row;
   });
@@ -117,7 +129,9 @@ export default function FuelPricesChart() {
               }}
               labelStyle={{ fontWeight: 600, marginBottom: 2 }}
               formatter={(value, name) => [
-                `₱${Number(value ?? 0).toFixed(2)}`,
+                typeof value === 'number'
+                  ? `₱${value.toFixed(2)}`
+                  : 'Not reported',
                 String(name),
               ]}
             />
@@ -141,6 +155,7 @@ export default function FuelPricesChart() {
                   fill={`url(#${id})`}
                   fillOpacity={1}
                   dot={false}
+                  connectNulls={false}
                   activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }}
                 />
               );

@@ -1,5 +1,6 @@
 import {
   Building2,
+  ChartNoAxesCombined,
   ChevronRight,
   Droplets,
   ExternalLink,
@@ -11,7 +12,7 @@ import {
   ShoppingCart,
   TrendingUp,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import { Card, CardContent } from '../../components/ui/Card';
@@ -20,9 +21,14 @@ import Section from '../../components/ui/Section';
 import { Text } from '../../components/ui/Text';
 import { pageStructuredData } from '../../data/siteMetadata';
 import budgetData from '../../data/transparency/budget-region6.json';
+import { cn } from '../../lib/utils';
 import CityBudgetSection from './components/CityBudgetSection';
 import FloodControlSection from './components/FloodControlSection';
 import FuelPricesSection from './components/FuelPricesSection';
+
+const CityFinancesSection = lazy(
+  () => import('./city-finances/CityFinancesSection'),
+);
 
 const categories: {
   slug: string;
@@ -50,16 +56,22 @@ const categories: {
     description: 'Regional budget allocation and government contracts',
   },
   {
-    slug: 'city-budget',
-    name: 'City Budget',
-    icon: Landmark,
-    description: 'Bacolod annual budget reports and funding trends',
-  },
-  {
     slug: 'infrastructure',
     name: 'Infrastructure (DIME)',
     icon: Building2,
     description: 'Major infrastructure projects tracking',
+  },
+  {
+    slug: 'city-budget',
+    name: 'City Budget',
+    icon: Landmark,
+    description: 'Bacolod’s proposed annual budgets and funding trends',
+  },
+  {
+    slug: 'city-finances',
+    name: 'City Finances & COA Audits',
+    icon: ChartNoAxesCombined,
+    description: 'Reported city finances and Commission on Audit findings',
   },
   {
     slug: 'national-projects',
@@ -77,6 +89,48 @@ const categories: {
   },
 ];
 
+const tileFocus =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600';
+const mobileTile = `flex min-h-20 w-full items-center gap-3 rounded-lg border border-gray-200 bg-white p-4 text-left hover:bg-primary-50 ${tileFocus}`;
+const desktopTile = `h-full rounded-lg border border-gray-200 border-t-4 border-t-primary-500 bg-white p-5 text-left shadow-sm transition-shadow hover:shadow-md ${tileFocus}`;
+
+function TileBody({
+  category,
+  active = false,
+  mobile = false,
+}: {
+  category: (typeof categories)[number];
+  active?: boolean;
+  mobile?: boolean;
+}) {
+  const Icon = category.icon;
+  return (
+    <>
+      <span
+        className={`shrink-0 rounded-md ${mobile ? 'p-2' : 'p-3'} ${active ? 'bg-primary-600 text-white' : 'bg-primary-50 text-primary-700'}`}
+      >
+        <Icon className={mobile ? 'h-5 w-5' : 'h-6 w-6'} aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span
+          className={`block font-semibold text-gray-900 ${mobile ? 'text-base' : 'text-lg'}`}
+        >
+          {category.name}
+        </span>
+        <span className="mt-1 block text-sm leading-5 text-gray-600">
+          {category.description}
+        </span>
+      </span>
+      {mobile && (
+        <ChevronRight
+          aria-hidden="true"
+          className={`h-5 w-5 shrink-0 text-gray-500 motion-safe:transition-transform ${active ? 'rotate-90' : ''}`}
+        />
+      )}
+    </>
+  );
+}
+
 const Transparency: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const expandedContentRef = useRef<HTMLDivElement>(null);
@@ -90,7 +144,9 @@ const Transparency: React.FC = () => {
   useEffect(() => {
     if (!activeSection || !shouldScrollToContent.current) return;
     expandedContentRef.current?.scrollIntoView({
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
       block: 'start',
     });
     shouldScrollToContent.current = false;
@@ -102,6 +158,18 @@ const Transparency: React.FC = () => {
     if (activeSection === 'infrastructure') return <InfrastructureSection />;
     if (activeSection === 'reports') return <ReportsSection />;
     if (activeSection === 'city-budget') return <CityBudgetSection />;
+    if (activeSection === 'city-finances')
+      return (
+        <Suspense
+          fallback={
+            <p role="status" className="py-6 text-slate-600">
+              Loading city finances…
+            </p>
+          }
+        >
+          <CityFinancesSection />
+        </Suspense>
+      );
     return null;
   };
 
@@ -109,21 +177,23 @@ const Transparency: React.FC = () => {
     <>
       <SEO
         title="Bacolod Transparency Data"
-        description="Explore Bacolod City transparency data, DOE fuel prices, flood control projects, infrastructure links, procurement, and public reports."
+        description="Explore Bacolod City budgets, financial reports and COA audits, DOE fuel prices, public projects, and procurement."
         keywords="Bacolod transparency, Bacolod fuel prices, Bacolod gas prices, Bacolod diesel price, Bacolod flood control, DPWH Bacolod"
         url="/transparency"
         structuredData={pageStructuredData(
           '/transparency',
           'Bacolod Transparency Data',
-          'Explore Bacolod City transparency data, DOE fuel prices, flood control projects, infrastructure links, procurement, and public reports.',
+          'Explore Bacolod City budgets, financial reports and COA audits, DOE fuel prices, public projects, and procurement.',
         )}
       />
       <Section className="min-h-[60vh]">
         <div className="text-center mb-6 md:mb-10">
-          <Heading level={2}>Transparency</Heading>
+          <Heading level={1} className="text-2xl md:text-3xl lg:text-4xl">
+            Transparency
+          </Heading>
           <Text className="text-gray-600 max-w-2xl mx-auto text-sm md:text-base">
-            Access public data on government projects, budgets, and procurement
-            in Bacolod City.
+            Explore Bacolod City’s proposed budgets, reported finances,
+            government projects, and procurement data.
           </Text>
           <Link
             to="/bacolod-fuel-prices"
@@ -136,49 +206,26 @@ const Transparency: React.FC = () => {
         {/* Mobile: List Tiles */}
         <div className="lg:hidden space-y-2">
           {categories.map((cat) => {
-            const Icon = cat.icon;
             const isActive = activeSection === cat.slug;
             if (cat.href)
               return (
-                <Link
-                  key={cat.slug}
-                  to={cat.href}
-                  className="flex min-h-20 items-center gap-4 rounded-lg border border-gray-200 bg-white p-4 text-left hover:bg-primary-50"
-                >
-                  <div className="rounded-lg bg-primary-50 p-2 text-primary-700">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-medium text-gray-900">{cat.name}</h3>
-                    <p className="mt-1 text-xs text-gray-500">
-                      {cat.description}
-                    </p>
-                  </div>
-                  <ChevronRight className="h-5 w-5 text-gray-400" />
+                <Link key={cat.slug} to={cat.href} className={mobileTile}>
+                  <TileBody category={cat} mobile />
                 </Link>
               );
             return (
               <div key={cat.slug}>
                 <button
-                  className={`w-full flex items-center gap-4 p-4 rounded-lg border text-left transition-colors ${
-                    isActive
-                      ? 'border-primary-500 bg-primary-50 rounded-b-none'
-                      : 'border-gray-200 bg-white hover:bg-gray-50'
-                  }`}
+                  type="button"
+                  className={cn(
+                    mobileTile,
+                    isActive &&
+                      'border-primary-500 bg-primary-50 rounded-b-none',
+                  )}
                   onClick={() => handleSectionClick(cat.slug)}
                   aria-expanded={isActive}
                 >
-                  <div
-                    className={`p-2 rounded-lg ${isActive ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600'}`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-medium text-gray-900">{cat.name}</h3>
-                  </div>
-                  <ChevronRight
-                    className={`h-5 w-5 text-gray-400 transition-transform ${isActive ? 'rotate-90' : ''}`}
-                  />
+                  <TileBody category={cat} mobile active={isActive} />
                 </button>
                 {isActive && (
                   <Card className="rounded-t-none border-t-0 border-primary-500">
@@ -192,64 +239,33 @@ const Transparency: React.FC = () => {
 
         {/* Desktop: Card Grid + Content Below */}
         <div className="hidden lg:block">
-          <div className="grid grid-cols-2 gap-5 xl:grid-cols-6 xl:gap-6">
+          <div className="grid grid-cols-2 gap-5 xl:grid-cols-4">
             {categories.map((cat) => {
-              const Icon = cat.icon;
               const isActive = activeSection === cat.slug;
               if (cat.href)
                 return (
                   <Link
                     key={cat.slug}
                     to={cat.href}
-                    className="rounded-lg focus-visible:outline-primary-500 xl:col-span-2"
+                    className={`${desktopTile} flex items-start gap-3`}
                   >
-                    <Card
-                      hoverable
-                      className="h-full border-t-4 border-primary-500"
-                    >
-                      <CardContent className="p-5">
-                        <div className="flex items-start gap-3">
-                          <div className="rounded-md bg-primary-100 p-3 text-primary-600">
-                            <Icon className="h-6 w-6" />
-                          </div>
-                          <div>
-                            <h3 className="text-lg font-semibold text-gray-900">
-                              {cat.name}
-                            </h3>
-                            <Text className="mt-1 text-sm text-gray-600">
-                              {cat.description}
-                            </Text>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                    <TileBody category={cat} />
                   </Link>
                 );
               return (
-                <Card
+                <button
                   key={cat.slug}
-                  hoverable
-                  className={`border-t-4 cursor-pointer transition-all xl:col-span-2 ${isActive ? 'border-primary-600 ring-2 ring-primary-200' : 'border-primary-500'}`}
+                  type="button"
+                  className={cn(
+                    desktopTile,
+                    'flex items-start gap-3',
+                    isActive && 'border-primary-600 ring-2 ring-primary-200',
+                  )}
                   onClick={() => handleSectionClick(cat.slug, true)}
+                  aria-expanded={isActive}
                 >
-                  <CardContent className="p-5">
-                    <div className="flex gap-3 items-start">
-                      <div
-                        className={`p-3 rounded-md ${isActive ? 'bg-primary-600 text-white' : 'bg-primary-100 text-primary-600'}`}
-                      >
-                        <Icon className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-gray-900">
-                          {cat.name}
-                        </h3>
-                        <Text className="text-gray-600 text-sm mt-1">
-                          {cat.description}
-                        </Text>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                  <TileBody category={cat} active={isActive} />
+                </button>
               );
             })}
           </div>

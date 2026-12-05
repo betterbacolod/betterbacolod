@@ -1,22 +1,26 @@
 # Search and AI-crawler visibility
 
-The production build emits initial, readable HTML for the homepage, Transparency
-hub, department budgets, DPWH national projects, and six existing Bacolod guides.
+The production build emits initial, readable HTML for every canonical page in
+the sitemap: the main site pages, public-data hubs, budget pages, Bacolod guides,
+service categories, and individual service documents.
 The content is available to ordinary visitors and crawlers alike; there is no
 bot-specific content or user-agent switching. React replaces the initial content
-with the interactive application. Other routes still use the existing SPA shell.
+with the interactive application. Interactive data views include text describing
+the data, its scope, and the source; their charts and filters still use React.
 
 `scripts/site-seo.ts` uses shared metadata and guide content to generate initial
 titles, descriptions, canonicals, social cards, and JSON-LD. The department page
 publishes Dataset metadata with a JSON download, source URLs, build date, scope,
-and proposal/actual-spending caveats. No unverified data licence is claimed.
-`src/data/siteMetadata.ts` is shared by runtime and build-time metadata.
+and proposal/actual-spending caveats. The public fuel guide shares its dated
+price summary with the browser and identifies missing grades, without treating
+older prices as current. Service pages render the same Markdown as the app.
+No unverified data licence is claimed.
 
 Vercel prioritizes existing filesystem pages over rewrites. The homepage is
-therefore emitted at `dist/index.html`, while the neutral application shell is
-saved to `dist/spa.html` for the catch-all rewrite. Other generated pages also
-have explicit rewrites. Unrelated SPA routes are not served a homepage canonical
-or homepage body. Base Open Graph
+emitted at `dist/index.html`; other public pages use `dist/<route>.html` and
+Vercel's clean URLs. The neutral application shell at `dist/spa.html` and
+the internal search page have `noindex`. Existing category-prefixed article
+URLs remain valid and point to the same root article canonical. Base Open Graph
 tags are marked for Helmet to manage rather than leaving duplicate generic tags
 after client navigation. Filter URLs canonicalize to the unfiltered collection.
 
@@ -27,8 +31,8 @@ points to that sitemap. No crawler access policy was changed.
 
 Verification: `bun test scripts/tests`, `bun run check`, and `bun run build`.
 Check the built HTML without JavaScript as well as metadata after client-side
-navigation. Adding a guide requires a matching deployment rewrite; tests check
-the current guide list. After deployment, Search Console URL inspection and
+navigation. Keep service Markdown registered in the matching category index;
+the browser and build both use it. After deployment, Search Console URL inspection and
 indexing reports can confirm what Google actually crawls; indexing and ranking
 are not guaranteed by this implementation.
 

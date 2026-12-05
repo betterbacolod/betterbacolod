@@ -63,10 +63,19 @@ DOE_VISAYAS_PUMP_PRICES_URL = (
     'retail-pump-prices/visayas-pump-prices'
 )
 REPORT_DATE_PATTERN = re.compile(r'(?<!\d)(\d{6})(?!\d)')
+REPORT_MONTH = (
+    r'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|'
+    r'aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?'
+)
 REPORT_RANGE_PATTERN = re.compile(
-    r'(?i)(?:for\s+)?(\d{1,2})(?:\s*(?:to|-)\s*\d{1,2})?\s+'
-    r'(january|february|march|april|may|june|july|august|september|october|november|december)\s+'
-    r'(20\d{2})',
+    rf'(?i)(?<!\d)(?P<day>\d{{1,2}})(?:\s*(?:to|-)\s*\d{{1,2}})?\s+'
+    rf'(?P<month>{REPORT_MONTH})\s+(?P<year>20\d{{2}})',
+)
+REPORT_YEAR_FIRST_PATTERN = re.compile(
+    rf'(?i)\b(?P<year>20\d{{2}})\s+(?P<month>{REPORT_MONTH})\s+(?P<day>\d{{1,2}})\b',
+)
+VFO_REPORT_PATTERN = re.compile(
+    r'\bvfo[\s_-]+(?:lf[\s_-]+)?price[\s_-]+monitoring\b', re.IGNORECASE,
 )
 DOE_ATTACHMENT_HOSTS = {
     'prod-cms.doe.gov.ph',
@@ -211,13 +220,15 @@ def report_date_from_link(url: str, label: str) -> date | None:
         except ValueError:
             pass
 
-    range_match = REPORT_RANGE_PATTERN.search(source_text)
+    range_match = REPORT_RANGE_PATTERN.search(source_text) or (
+        REPORT_YEAR_FIRST_PATTERN.search(source_text)
+    )
     if not range_match:
         return None
     try:
         return datetime.strptime(
-            f'{range_match.group(1)} {range_match.group(2)} {range_match.group(3)}',
-            '%d %B %Y',
+            f'{range_match["day"]} {range_match["month"][:3]} {range_match["year"]}',
+            '%d %b %Y',
         ).date()
     except ValueError:
         return None
@@ -234,11 +245,11 @@ def discover_report_urls_from_listing(listing_html: str) -> dict[date, str]:
         if urlparse(url).hostname not in DOE_ATTACHMENT_HOSTS:
             continue
         source_text = f'{unquote(url)} {label}'.lower()
-        is_legacy_vfo = 'vfo-price-monitoring' in source_text
+        is_vfo_report = VFO_REPORT_PATTERN.search(source_text) is not None
         is_named_visayas_report = 'visayas' in source_text and (
             'price' in source_text or 'monitoring' in source_text
         )
-        if not (is_legacy_vfo or is_named_visayas_report):
+        if not (is_vfo_report or is_named_visayas_report):
             continue
         report_date = report_date_from_link(url, label)
         if report_date is not None:
@@ -398,6 +409,7 @@ def _parse_bacolod_from_table(table: list[list[str | None]]) -> dict[str, list[B
     if missing_brands:
         return {}
     try:
+        province_col = header.index('PROVINCE')
         product_col = header.index('PRODUCT')
         city_col = next(
             i for i, h in enumerate(header) if h.startswith('CITY/MUNICIPALIT')
@@ -413,9 +425,16 @@ def _parse_bacolod_from_table(table: list[list[str | None]]) -> dict[str, list[B
         if not row:
             continue
         cell_city = (row[city_col] or '').strip()
-        if cell_city == TARGET_CITY:
+        # In three 2026 reports the PDF has a hidden Boracay text layer over
+        # the visible Bacolod City heading. Only accept the visually verified
+        # exact signature with the corresponding merged province cell.
+        is_bacolod = cell_city == TARGET_CITY or (
+            cell_city == 'BaBcoorlaocda Cyity'
+            and set((row[province_col] or '').splitlines()) == {'Aklan', 'Negros Occidental'}
+        )
+        if is_bacolod:
             in_bacolod = True
-        elif cell_city and cell_city != TARGET_CITY:
+        elif cell_city:
             if in_bacolod:
                 break  # we've moved on to the next city
             continue
@@ -535,10 +554,11 @@ def merge_into_json(week_iso: str, new_snapshots: list[dict]) -> bool:
     combined = existing_real + new_snapshots
     combined = apply_carry_forward(combined)
 
-    if combined == data['snapshots']:
+    if combined == data['snapshots'] and data.get('sourceUrl') == DOE_VISAYAS_PUMP_PRICES_URL:
         return False
 
     data['placeholder'] = False
+    data['sourceUrl'] = DOE_VISAYAS_PUMP_PRICES_URL
     data['snapshots'] = combined
 
     real_dates = sorted({s['date'] for s in combined if not s.get('stale')}, reverse=True)

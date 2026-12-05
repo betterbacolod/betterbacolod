@@ -2,6 +2,1129 @@
   "placeholder": false,
   "snapshots": [
     {
+      "id": "fp-2026-12-01-gas91",
+      "date": "2026-12-01",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 63.65,
+      "priceAvg": 64.29,
+      "priceMax": 64.6,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 63.65,
+          "priceMax": 64.3
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 64.6,
+          "priceMax": 64.6
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-12-01-gas95",
+      "date": "2026-12-01",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 64.65,
+      "priceAvg": 65.29,
+      "priceMax": 65.6,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 64.65,
+          "priceMax": 65.3
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 65.6,
+          "priceMax": 65.6
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-12-01-gas97",
+      "date": "2026-12-01",
+      "fuelType": "Gasoline RON 97",
+      "priceMin": 100.4,
+      "priceAvg": 100.4,
+      "priceMax": 100.4,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "PETRON",
+          "priceMin": 100.4,
+          "priceMax": 100.4
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-11-24"
+    },
+    {
+      "id": "fp-2026-12-01-dsl",
+      "date": "2026-12-01",
+      "fuelType": "Diesel",
+      "priceMin": 83.3,
+      "priceAvg": 84.22,
+      "priceMax": 84.7,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 83.3,
+          "priceMax": 84.2
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 84.7,
+          "priceMax": 84.7
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-12-01-dslplus",
+      "date": "2026-12-01",
+      "fuelType": "Diesel Plus",
+      "priceMin": 87.1,
+      "priceAvg": 89.75,
+      "priceMax": 92.1,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "PETRON",
+          "priceMin": 87.1,
+          "priceMax": 87.7
+        },
+        {
+          "station": "SHELL",
+          "priceMin": 92.1,
+          "priceMax": 92.1
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-11-24"
+    },
+    {
+      "id": "fp-2026-11-24-gas91",
+      "date": "2026-11-24",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 65.7,
+      "priceAvg": 68.63,
+      "priceMax": 72.9,
+      "stationCount": 3,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 65.7,
+          "priceMax": 65.8
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 66.5,
+          "priceMax": 68.0
+        },
+        {
+          "station": "SHELL",
+          "priceMin": 72.9,
+          "priceMax": 72.9
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-24-gas95",
+      "date": "2026-11-24",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 66.7,
+      "priceAvg": 71.05,
+      "priceMax": 78.8,
+      "stationCount": 3,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 66.7,
+          "priceMax": 66.8
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 67.5,
+          "priceMax": 67.7
+        },
+        {
+          "station": "SHELL",
+          "priceMin": 78.8,
+          "priceMax": 78.8
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-24-gas97",
+      "date": "2026-11-24",
+      "fuelType": "Gasoline RON 97",
+      "priceMin": 100.4,
+      "priceAvg": 100.4,
+      "priceMax": 100.4,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "PETRON",
+          "priceMin": 100.4,
+          "priceMax": 100.4
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-24-dsl",
+      "date": "2026-11-24",
+      "fuelType": "Diesel",
+      "priceMin": 83.8,
+      "priceAvg": 85.33,
+      "priceMax": 86.3,
+      "stationCount": 3,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 84.8,
+          "priceMax": 84.9
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 83.8,
+          "priceMax": 86.3
+        },
+        {
+          "station": "SHELL",
+          "priceMin": 86.1,
+          "priceMax": 86.1
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-24-dslplus",
+      "date": "2026-11-24",
+      "fuelType": "Diesel Plus",
+      "priceMin": 87.1,
+      "priceAvg": 89.75,
+      "priceMax": 92.1,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "PETRON",
+          "priceMin": 87.1,
+          "priceMax": 87.7
+        },
+        {
+          "station": "SHELL",
+          "priceMin": 92.1,
+          "priceMax": 92.1
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-17-gas91",
+      "date": "2026-11-17",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 68.3,
+      "priceAvg": 68.88,
+      "priceMax": 69.5,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 68.3,
+          "priceMax": 68.7
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 69.0,
+          "priceMax": 69.5
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-17-gas95",
+      "date": "2026-11-17",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 69.3,
+      "priceAvg": 69.75,
+      "priceMax": 70.0,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 69.3,
+          "priceMax": 69.7
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 70.0,
+          "priceMax": 70.0
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-17-dsl",
+      "date": "2026-11-17",
+      "fuelType": "Diesel",
+      "priceMin": 85.9,
+      "priceAvg": 87.3,
+      "priceMax": 88.4,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 87.4,
+          "priceMax": 87.5
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 85.9,
+          "priceMax": 88.4
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-17-dslplus",
+      "date": "2026-11-17",
+      "fuelType": "Diesel Plus",
+      "priceMin": 104.6,
+      "priceAvg": 104.6,
+      "priceMax": 104.6,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 104.6,
+          "priceMax": 104.6
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-10-06"
+    },
+    {
+      "id": "fp-2026-11-10-gas91",
+      "date": "2026-11-10",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 69.8,
+      "priceAvg": 70.5,
+      "priceMax": 71.0,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 69.8,
+          "priceMax": 70.2
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 71.0,
+          "priceMax": 71.0
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-10-gas95",
+      "date": "2026-11-10",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 70.8,
+      "priceAvg": 72.2,
+      "priceMax": 73.4,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 70.8,
+          "priceMax": 71.2
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 73.4,
+          "priceMax": 73.4
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-10-dsl",
+      "date": "2026-11-10",
+      "fuelType": "Diesel",
+      "priceMin": 88.7,
+      "priceAvg": 89.97,
+      "priceMax": 91.3,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 91.2,
+          "priceMax": 91.3
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 88.7,
+          "priceMax": 88.7
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-10-dslplus",
+      "date": "2026-11-10",
+      "fuelType": "Diesel Plus",
+      "priceMin": 104.6,
+      "priceAvg": 104.6,
+      "priceMax": 104.6,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 104.6,
+          "priceMax": 104.6
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-10-06"
+    },
+    {
+      "id": "fp-2026-11-03-gas91",
+      "date": "2026-11-03",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 86.3,
+      "priceAvg": 88.17,
+      "priceMax": 92.8,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 86.6,
+          "priceMax": 87.0
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 86.3,
+          "priceMax": 92.8
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-03-gas95",
+      "date": "2026-11-03",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 87.3,
+      "priceAvg": 89.3,
+      "priceMax": 94.3,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 87.6,
+          "priceMax": 88.0
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 87.3,
+          "priceMax": 94.3
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-03-dsl",
+      "date": "2026-11-03",
+      "fuelType": "Diesel",
+      "priceMin": 87.8,
+      "priceAvg": 93.65,
+      "priceMax": 96.08,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 94.9,
+          "priceMax": 96.08
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 87.8,
+          "priceMax": 95.8
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-11-03-dslplus",
+      "date": "2026-11-03",
+      "fuelType": "Diesel Plus",
+      "priceMin": 104.6,
+      "priceAvg": 104.6,
+      "priceMax": 104.6,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 104.6,
+          "priceMax": 104.6
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-10-06"
+    },
+    {
+      "id": "fp-2026-10-27-gas91",
+      "date": "2026-10-27",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 82.8,
+      "priceAvg": 83.42,
+      "priceMax": 84.3,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 83.1,
+          "priceMax": 83.5
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 82.8,
+          "priceMax": 84.3
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-27-gas95",
+      "date": "2026-10-27",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 83.8,
+      "priceAvg": 84.05,
+      "priceMax": 84.5,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 84.1,
+          "priceMax": 84.5
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 83.8,
+          "priceMax": 83.8
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-27-dsl",
+      "date": "2026-10-27",
+      "fuelType": "Diesel",
+      "priceMin": 93.8,
+      "priceAvg": 95.2,
+      "priceMax": 96.3,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 94.9,
+          "priceMax": 95.8
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 93.8,
+          "priceMax": 96.3
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-27-dslplus",
+      "date": "2026-10-27",
+      "fuelType": "Diesel Plus",
+      "priceMin": 104.6,
+      "priceAvg": 104.6,
+      "priceMax": 104.6,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 104.6,
+          "priceMax": 104.6
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-10-06"
+    },
+    {
+      "id": "fp-2026-10-20-gas91",
+      "date": "2026-10-20",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 83.1,
+      "priceAvg": 83.35,
+      "priceMax": 83.8,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 83.4,
+          "priceMax": 83.8
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 83.1,
+          "priceMax": 83.1
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-20-gas95",
+      "date": "2026-10-20",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 84.1,
+      "priceAvg": 84.35,
+      "priceMax": 84.8,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 84.4,
+          "priceMax": 84.8
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 84.1,
+          "priceMax": 84.1
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-20-dsl",
+      "date": "2026-10-20",
+      "fuelType": "Diesel",
+      "priceMin": 93.7,
+      "priceAvg": 94.62,
+      "priceMax": 95.1,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 93.7,
+          "priceMax": 94.6
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 95.1,
+          "priceMax": 95.1
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-20-dslplus",
+      "date": "2026-10-20",
+      "fuelType": "Diesel Plus",
+      "priceMin": 104.6,
+      "priceAvg": 104.6,
+      "priceMax": 104.6,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 104.6,
+          "priceMax": 104.6
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-10-06"
+    },
+    {
+      "id": "fp-2026-10-13-gas91",
+      "date": "2026-10-13",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 87.4,
+      "priceAvg": 88.22,
+      "priceMax": 90.16,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 87.9,
+          "priceMax": 90.16
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 87.4,
+          "priceMax": 87.4
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-13-gas95",
+      "date": "2026-10-13",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 88.4,
+      "priceAvg": 89.22,
+      "priceMax": 91.16,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 88.9,
+          "priceMax": 91.16
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 88.4,
+          "priceMax": 88.4
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-13-dsl",
+      "date": "2026-10-13",
+      "fuelType": "Diesel",
+      "priceMin": 91.1,
+      "priceAvg": 92.4,
+      "priceMax": 93.5,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 91.1,
+          "priceMax": 93.5
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 92.5,
+          "priceMax": 92.5
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-13-dslplus",
+      "date": "2026-10-13",
+      "fuelType": "Diesel Plus",
+      "priceMin": 104.6,
+      "priceAvg": 104.6,
+      "priceMax": 104.6,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 104.6,
+          "priceMax": 104.6
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-10-06"
+    },
+    {
+      "id": "fp-2026-10-06-gas91",
+      "date": "2026-10-06",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 87.4,
+      "priceAvg": 90.08,
+      "priceMax": 92.8,
+      "stationCount": 3,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 88.49,
+          "priceMax": 91.38
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 87.4,
+          "priceMax": 87.6
+        },
+        {
+          "station": "SHELL",
+          "priceMin": 92.8,
+          "priceMax": 92.8
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-06-gas95",
+      "date": "2026-10-06",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 88.4,
+      "priceAvg": 92.95,
+      "priceMax": 99.4,
+      "stationCount": 3,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 89.49,
+          "priceMax": 92.38
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 88.4,
+          "priceMax": 88.6
+        },
+        {
+          "station": "SHELL",
+          "priceMin": 99.4,
+          "priceMax": 99.4
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-06-dsl",
+      "date": "2026-10-06",
+      "fuelType": "Diesel",
+      "priceMin": 93.0,
+      "priceAvg": 96.0,
+      "priceMax": 99.2,
+      "stationCount": 3,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 94.1,
+          "priceMax": 95.0
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 93.0,
+          "priceMax": 95.5
+        },
+        {
+          "station": "SHELL",
+          "priceMin": 99.2,
+          "priceMax": 99.2
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-10-06-dslplus",
+      "date": "2026-10-06",
+      "fuelType": "Diesel Plus",
+      "priceMin": 104.6,
+      "priceAvg": 104.6,
+      "priceMax": 104.6,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 104.6,
+          "priceMax": 104.6
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-29-gas91",
+      "date": "2026-09-29",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 86.8,
+      "priceAvg": 88.05,
+      "priceMax": 90.05,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 88.55,
+          "priceMax": 90.05
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 86.8,
+          "priceMax": 86.8
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-29-gas95",
+      "date": "2026-09-29",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 87.8,
+      "priceAvg": 89.28,
+      "priceMax": 91.05,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 90.45,
+          "priceMax": 91.05
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 87.8,
+          "priceMax": 87.8
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-29-dsl",
+      "date": "2026-09-29",
+      "fuelType": "Diesel",
+      "priceMin": 95.3,
+      "priceAvg": 96.07,
+      "priceMax": 96.8,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 95.3,
+          "priceMax": 95.4
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 96.8,
+          "priceMax": 96.8
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-29-dslplus",
+      "date": "2026-09-29",
+      "fuelType": "Diesel Plus",
+      "priceMin": 93.1,
+      "priceAvg": 93.1,
+      "priceMax": 93.1,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 93.1,
+          "priceMax": 93.1
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-09-01"
+    },
+    {
+      "id": "fp-2026-09-22-gas91",
+      "date": "2026-09-22",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 87.1,
+      "priceAvg": 88.8,
+      "priceMax": 90.7,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 90.3,
+          "priceMax": 90.7
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 87.1,
+          "priceMax": 87.1
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-22-gas95",
+      "date": "2026-09-22",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 88.1,
+      "priceAvg": 89.3,
+      "priceMax": 91.3,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 89.7,
+          "priceMax": 91.3
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 88.1,
+          "priceMax": 88.1
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-22-dsl",
+      "date": "2026-09-22",
+      "fuelType": "Diesel",
+      "priceMin": 100.9,
+      "priceAvg": 102.8,
+      "priceMax": 104.4,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 102.0,
+          "priceMax": 103.9
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 100.9,
+          "priceMax": 104.4
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-22-dslplus",
+      "date": "2026-09-22",
+      "fuelType": "Diesel Plus",
+      "priceMin": 93.1,
+      "priceAvg": 93.1,
+      "priceMax": 93.1,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 93.1,
+          "priceMax": 93.1
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-09-01"
+    },
+    {
+      "id": "fp-2026-09-15-gas91",
+      "date": "2026-09-15",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 82.3,
+      "priceAvg": 84.43,
+      "priceMax": 86.02,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 85.4,
+          "priceMax": 86.02
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 82.3,
+          "priceMax": 84.0
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-15-gas95",
+      "date": "2026-09-15",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 83.3,
+      "priceAvg": 85.85,
+      "priceMax": 87.02,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 86.2,
+          "priceMax": 87.02
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 83.3,
+          "priceMax": 86.9
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-15-dsl",
+      "date": "2026-09-15",
+      "fuelType": "Diesel",
+      "priceMin": 93.1,
+      "priceAvg": 94.62,
+      "priceMax": 95.6,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 94.2,
+          "priceMax": 95.6
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 93.1,
+          "priceMax": 95.6
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-15-dslplus",
+      "date": "2026-09-15",
+      "fuelType": "Diesel Plus",
+      "priceMin": 93.1,
+      "priceAvg": 93.1,
+      "priceMax": 93.1,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 93.1,
+          "priceMax": 93.1
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-09-01"
+    },
+    {
+      "id": "fp-2026-09-08-gas91",
+      "date": "2026-09-08",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 78.3,
+      "priceAvg": 79.28,
+      "priceMax": 80.32,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 80.2,
+          "priceMax": 80.32
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 78.3,
+          "priceMax": 78.3
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-08-gas95",
+      "date": "2026-09-08",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 81.0,
+      "priceAvg": 81.18,
+      "priceMax": 81.32,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 81.0,
+          "priceMax": 81.32
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 81.2,
+          "priceMax": 81.2
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-08-dsl",
+      "date": "2026-09-08",
+      "fuelType": "Diesel",
+      "priceMin": 88.7,
+      "priceAvg": 89.9,
+      "priceMax": 91.9,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 90.3,
+          "priceMax": 91.9
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 88.7,
+          "priceMax": 88.7
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-09-08-dslplus",
+      "date": "2026-09-08",
+      "fuelType": "Diesel Plus",
+      "priceMin": 93.1,
+      "priceAvg": 93.1,
+      "priceMax": 93.1,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "SHELL",
+          "priceMin": 93.1,
+          "priceMax": 93.1
+        }
+      ],
+      "stale": true,
+      "staleSince": "2026-09-01"
+    },
+    {
       "id": "fp-2026-09-01-gas91",
       "date": "2026-09-01",
       "fuelType": "Gasoline RON 91",
@@ -4012,10 +5135,24 @@
     "fuelTypes": [
       "Gasoline RON 91",
       "Gasoline RON 95",
+      "Gasoline RON 97",
       "Diesel",
       "Diesel Plus"
     ],
     "weeks": [
+      "2026-12-01",
+      "2026-11-24",
+      "2026-11-17",
+      "2026-11-10",
+      "2026-11-03",
+      "2026-10-27",
+      "2026-10-20",
+      "2026-10-13",
+      "2026-10-06",
+      "2026-09-29",
+      "2026-09-22",
+      "2026-09-15",
+      "2026-09-08",
       "2026-09-01",
       "2026-08-25",
       "2026-08-18",
@@ -4048,16 +5185,16 @@
       "2026-01-06",
       "2025-12-30"
     ],
-    "brands": ["CALTEX", "PETRON", "SHELL"]
+    "brands": ["CALTEX", "PETRON"]
   },
   "stats": {
-    "latestWeek": "2026-09-01",
-    "weeksTracked": 31,
-    "fuelTypes": 4,
-    "stationsSurveyed": 3
+    "latestWeek": "2026-12-01",
+    "weeksTracked": 44,
+    "fuelTypes": 5,
+    "stationsSurveyed": 2
   },
   "source": "DOE Oil Industry Management Bureau",
-  "sourceUrl": "https://doe.gov.ph/articles/group/liquid-fuels?maincat=Retail%20Pump%20Prices&subcategory=Visayas%20Pump%20Prices&display_type=Card",
+  "sourceUrl": "https://doe.gov.ph/data-and-prices/liquid-fuels/retail-pump-prices/visayas-pump-prices",
   "contributor": "Shiro_Oni",
-  "lastUpdated": "2026-09-01"
+  "lastUpdated": "2026-12-01"
 }

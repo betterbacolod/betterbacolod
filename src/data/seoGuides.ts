@@ -83,7 +83,10 @@ export const seoGuides: SeoGuide[] = [
         label: 'Public Transport Routes',
         href: '/transportation/check-public-transport-routes-and-schedules',
       },
-      { label: 'DOE Oil Monitor', href: 'https://www.doe.gov.ph/oil-monitor' },
+      {
+        label: 'DOE Visayas Pump Prices',
+        href: 'https://doe.gov.ph/data-and-prices/liquid-fuels/retail-pump-prices/visayas-pump-prices',
+      },
     ],
   },
   {
