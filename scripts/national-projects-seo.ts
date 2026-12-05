@@ -1,9 +1,7 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
 import {
   nationalProjectsMetadata as meta,
   nationalProjectsStructuredData,
 } from '../src/features/transparency/national-projects/metadata';
-import { readSpaTemplate } from './page-seo';
 
 const escapeHtml = (value: string) =>
   value.replace(
@@ -70,13 +68,4 @@ export function renderNationalProjectsHtml(template: string) {
       'Vite root markup changed; update the route SEO generator.',
     );
   return html.replace('<div id="root"></div>', `<div id="root">${intro}</div>`);
-}
-
-export function writeNationalProjectsHtml() {
-  const directory = 'dist/transparency/national-projects';
-  mkdirSync(directory, { recursive: true });
-  writeFileSync(
-    `${directory}/index.html`,
-    renderNationalProjectsHtml(readSpaTemplate()),
-  );
 }

@@ -2,10 +2,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { siteMetadata, siteStructuredData } from '../src/data/siteMetadata';
 
 export function readSpaTemplate() {
-  return readFileSync(
-    existsSync('dist/spa.html') ? 'dist/spa.html' : 'dist/index.html',
-    'utf8',
-  );
+  return existsSync('dist/spa.html')
+    ? readFileSync('dist/spa.html', 'utf8').replace(
+        '<meta name="robots" content="noindex" />\n',
+        '',
+      )
+    : readFileSync('dist/index.html', 'utf8');
 }
 
 export const escapeHtml = (value: string) =>

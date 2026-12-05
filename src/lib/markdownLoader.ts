@@ -7,6 +7,7 @@ import {
   findDocumentCategory,
   type Subcategory,
 } from '../data/yamlLoader';
+import { serviceDocumentMetadata } from './serviceDocument';
 
 export interface MarkdownContent {
   content: string;
@@ -39,17 +40,11 @@ export async function loadMarkdownContent(
     );
     const content = module.default;
 
-    // Extract title from the first heading (# Title)
-    const titleMatch = content.match(/^#\s+(.+)$/m);
-    const title = titleMatch ? titleMatch[1] : undefined;
-
-    // Extract description from the first paragraph after the title
-    const descriptionMatch = content.match(
-      /^#[\t ]+[^\r\n]+\r?\n\r?\n(.+?)(?:\r?\n\r?\n|$)/s,
+    const { title, description } = serviceDocumentMetadata(
+      content,
+      documentSlug,
+      match.subcategory.description,
     );
-    const description = descriptionMatch
-      ? descriptionMatch[1].replace(/^>\s*/, '').trim()
-      : undefined;
 
     return {
       content,

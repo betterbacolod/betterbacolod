@@ -1,9 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { seoGuides } from '../../src/data/seoGuides';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { siteMetadata } from '../../src/data/siteMetadata';
+import fuelData from '../../src/data/transparency/fuel-prices.json';
+import FuelReportSummary from '../../src/features/transparency/components/FuelReportSummary';
 import type { BudgetSnapshot } from '../../src/features/transparency/department-budgets/data';
 import { renderPageHtml } from '../page-seo';
+import { readServiceContent } from '../service-content';
+import { renderServiceMarkdown } from '../service-seo';
 import { renderDepartmentBudgetsHtml } from '../site-seo';
 
 const template =
@@ -63,27 +68,48 @@ describe('standard SEO and machine-readable source attribution', () => {
     ).toThrow('root markup changed');
   });
 
-  test('every generated guide and budget page has an explicit Vercel rewrite before the fallback', () => {
+  test('Vercel serves static pages by clean URL before the SPA fallback', () => {
     const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
-    const paths = [
-      '/transparency',
-      '/transparency/department-budgets',
-      ...seoGuides.map((guide) => guide.path),
-    ];
-    for (const path of paths) {
-      const index = config.rewrites.findIndex(
-        (rewrite: { source: string }) => rewrite.source === path,
-      );
-      expect(index).toBeGreaterThanOrEqual(0);
-      expect(index).toBeLessThan(config.rewrites.length - 1);
-      expect(config.rewrites[index].destination).toBe(`${path}/index.html`);
-    }
-    expect(
-      config.rewrites.some(
-        (rewrite: { source: string }) => rewrite.source === '/',
-      ),
-    ).toBe(false);
-    expect(config.rewrites.at(-1).destination).toBe('/spa.html');
+    expect(config.cleanUrls).toBe(true);
+    expect(config.rewrites).toEqual([{ source: '/(.*)', destination: '/spa' }]);
     expect(siteMetadata.description).toContain('Bacolod');
+  });
+
+  test('individual service pages use catalog metadata and semantic markdown', () => {
+    const hospital = readServiceContent()
+      .find((category) => category.slug === 'health-services')
+      ?.pages.find((item) => item.slug.startsWith('go-to-the-local-hospital'));
+    expect(hospital?.meta.url).toBe(
+      '/go-to-the-local-hospital-for-treatment-or-confinement',
+    );
+    expect(hospital?.meta.description).toBe(
+      'Public and private hospital directory.',
+    );
+    expect(renderServiceMarkdown(hospital!.markdown)).toContain(
+      '<article><h1>Hospitals in Bacolod City',
+    );
+    expect(
+      renderServiceMarkdown('| Fuel | Price |\n| --- | --- |\n| Diesel | 1 |'),
+    ).toContain('<table>');
+  });
+
+  test('fuel report includes sources and distinguishes reported ranges from missing grades', () => {
+    const html = renderToStaticMarkup(createElement(FuelReportSummary));
+    expect(html).toContain('visayas-pump-prices');
+    expect(html).toContain('weekly observations, not live station prices');
+    expect(html).toContain('<th');
+    for (const grade of fuelData.filters.fuelTypes) {
+      const row = html
+        .split('</tr>')
+        .find((row) => row.includes(`>${grade}</th>`));
+      expect(row).toBeDefined();
+      const current = fuelData.snapshots.some(
+        (item) =>
+          item.date === fuelData.lastUpdated &&
+          item.fuelType === grade &&
+          !item.stale,
+      );
+      expect(row?.includes('Not reported')).toBe(!current);
+    }
   });
 });

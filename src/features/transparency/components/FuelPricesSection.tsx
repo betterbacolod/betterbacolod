@@ -127,7 +127,6 @@ function FuelRow({
   if (!cheapest) return null;
   const delta = prior ? snapshot.priceAvg - prior.priceAvg : null;
   const grade = GRADE_LABEL[snapshot.fuelType] ?? snapshot.fuelType;
-  const isStale = isStaleSnapshot(snapshot);
   const color = FUEL_COLORS[snapshot.fuelType] ?? '#6b7280';
 
   return (
@@ -144,14 +143,6 @@ function FuelRow({
             <p className="text-[11px] text-gray-400 tabular-nums">
               {snapshot.fuelType}
             </p>
-            {isStale && (
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 text-[10px] font-medium">
-                <span aria-hidden="true">no update</span>
-                <span className="sr-only">
-                  Carried forward from {snapshot.staleSince}
-                </span>
-              </span>
-            )}
           </div>
           <p className="mt-1 text-[12px] text-gray-600 tabular-nums">
             Cheapest at{' '}
@@ -169,7 +160,7 @@ function FuelRow({
           <p className="text-2xl font-bold tabular-nums text-gray-900 leading-none">
             {peso(cheapest.priceMin)}
           </p>
-          {delta !== null && !isStale ? (
+          {delta !== null ? (
             <p
               className={`text-[10px] tabular-nums font-medium flex items-center gap-0.5 ${
                 delta > 0.005
@@ -211,7 +202,7 @@ function FuelRow({
               : `All ${snapshot.stationCount} brands`}
           </p>
           <p className="text-[11px] text-gray-500 tabular-nums flex-shrink-0">
-            overall {priceRange(snapshot)} · avg {peso(snapshot.priceAvg)}
+            listed range {priceRange(snapshot)} · avg {peso(snapshot.priceAvg)}
           </p>
         </div>
         <dl className="space-y-0.5">
@@ -276,9 +267,11 @@ export default function FuelPricesSection() {
       .filter((w) => w < latestWeek)
       .sort()
       .at(-1);
-    const latest = allSnapshots.filter((s) => s.date === latestWeek);
+    const latest = allSnapshots.filter(
+      (s) => s.date === latestWeek && !isStaleSnapshot(s),
+    );
     const prior = priorWeek
-      ? allSnapshots.filter((s) => s.date === priorWeek)
+      ? allSnapshots.filter((s) => s.date === priorWeek && !isStaleSnapshot(s))
       : [];
     const priorByType = new Map(prior.map((p) => [p.fuelType, p]));
     return latest.map((s) => ({
@@ -286,6 +279,10 @@ export default function FuelPricesSection() {
       prior: priorByType.get(s.fuelType),
     }));
   }, []);
+
+  const missingFuelTypes = fuelData.filters.fuelTypes.filter(
+    (type) => !latestCards.some(({ snapshot }) => snapshot.fuelType === type),
+  );
 
   const filtered = useMemo(() => {
     return allSnapshots.filter((s) => {
@@ -338,7 +335,7 @@ export default function FuelPricesSection() {
             rel="noopener noreferrer"
             className="underline hover:text-primary-700 inline-flex items-center gap-0.5"
           >
-            DOE Oil Monitor
+            DOE Visayas Pump Prices
             <ExternalLink className="h-3 w-3" />
           </a>
         </p>
@@ -349,15 +346,13 @@ export default function FuelPricesSection() {
         <div className="flex items-baseline justify-between gap-3 mb-2">
           <div>
             <h3 className="text-sm font-semibold text-gray-900">
-              {fuelData.stats.weeksTracked}-week trend
+              Weekly price trend
             </h3>
             <p className="text-[11px] text-gray-500 tabular-nums">
-              through {formatDateShort(latestEndIso)}
+              through {formatDateShort(latestEndIso)} · gaps mean no recorded
+              price
             </p>
           </div>
-          <p className="text-[11px] text-gray-500 flex-shrink-0">
-            tap legend to toggle
-          </p>
         </div>
         <FuelPricesChart />
       </div>
@@ -367,7 +362,7 @@ export default function FuelPricesSection() {
         <div className="flex items-baseline justify-between gap-3 mb-2">
           <div>
             <h3 className="text-sm font-semibold text-gray-900">
-              Cheapest by fuel type
+              Lowest among listed brands
             </h3>
             <p className="text-[11px] text-gray-500 tabular-nums">
               as of {weekShort}
@@ -382,6 +377,28 @@ export default function FuelPricesSection() {
             <FuelRow key={snapshot.id} snapshot={snapshot} prior={prior} />
           ))}
         </div>
+        {missingFuelTypes.length > 0 && (
+          <div className="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
+            <h4 className="text-sm font-semibold text-gray-900">
+              Not reported this week
+            </h4>
+            <ul className="mt-2 space-y-2 text-sm text-gray-600">
+              {missingFuelTypes.map((type) => {
+                const last = allSnapshots.find(
+                  (s) => s.fuelType === type && !isStaleSnapshot(s),
+                );
+                return (
+                  <li key={type}>
+                    <strong className="text-gray-900">{type}:</strong>{' '}
+                    {last
+                      ? `Last listed ${priceRange(last)}/L, ${formatWeekRange(last.date)}.`
+                      : 'No price in the saved reports.'}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </div>
 
       {/* What's RON — inline help */}
@@ -507,23 +524,26 @@ export default function FuelPricesSection() {
                             <span className="text-[13px]">
                               {GRADE_LABEL[s.fuelType] ?? s.fuelType}
                             </span>
-                            {stale && (
-                              <span className="text-[10px] uppercase tracking-wide text-amber-600 font-medium">
-                                stale
-                              </span>
-                            )}
                           </div>
                         </td>
                         <td className="py-2 px-3 text-right whitespace-nowrap tabular-nums">
-                          <div className="font-semibold text-gray-900">
-                            {peso(s.priceAvg)}
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            {priceRange(s)}
-                          </div>
+                          {stale ? (
+                            <span className="text-xs text-gray-600">
+                              Not reported
+                            </span>
+                          ) : (
+                            <>
+                              <div className="font-semibold text-gray-900">
+                                {peso(s.priceAvg)}
+                              </div>
+                              <div className="text-[11px] text-gray-500">
+                                {priceRange(s)}
+                              </div>
+                            </>
+                          )}
                         </td>
                         <td className="py-2 px-3 text-right hidden md:table-cell tabular-nums text-gray-600">
-                          {s.stationCount}
+                          {stale ? '—' : s.stationCount}
                         </td>
                       </tr>
                     );

@@ -1,9 +1,12 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { writeFileSync } from 'node:fs';
 import { create, insert, save } from '@orama/orama';
-import yaml from 'js-yaml';
 import { seoGuides } from '../src/data/seoGuides';
-import { writeNationalProjectsHtml } from './national-projects-seo';
+import { siteMetadata } from '../src/data/siteMetadata';
+import {
+  CITY_FINANCES_DESCRIPTION,
+  CITY_FINANCES_TITLE,
+} from '../src/features/transparency/city-finances/data';
+import { readServiceContent } from './service-content';
 import { writeSiteSeoHtml } from './site-seo';
 
 const schema = {
@@ -20,14 +23,11 @@ async function generateSearchIndex() {
 
   const db = await create({ schema });
 
-  // Load service categories
-  const servicesYaml = readFileSync('src/data/services.yaml', 'utf-8');
-  const servicesData = yaml.load(servicesYaml) as {
-    categories: Array<{ category: string; slug: string; description: string }>;
-  };
+  const categories = readServiceContent();
+  let indexed = 0;
 
   // Index service categories
-  for (const cat of servicesData.categories) {
+  for (const cat of categories) {
     await insert(db, {
       title: cat.category,
       description: cat.description,
@@ -36,57 +36,30 @@ async function generateSearchIndex() {
       category: cat.category,
       type: 'service',
     });
-  }
-
-  // Index all markdown files
-  const servicesDir = 'content/services';
-  const categories = readdirSync(servicesDir, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name);
-
-  let indexed = 0;
-  const servicePageUrls: string[] = [];
-  for (const category of categories) {
-    const categoryPath = join(servicesDir, category);
-    const files = readdirSync(categoryPath).filter((f) => f.endsWith('.md'));
-
-    for (const file of files) {
-      const filePath = join(categoryPath, file);
-      const content = readFileSync(filePath, 'utf-8');
-      const slug = file.replace('.md', '');
-
-      // Extract title from first # heading
-      const titleMatch = content.match(/^#\s+(.+)$/m);
-      const title = titleMatch
-        ? titleMatch[1].replace(/—.*$/, '').trim()
-        : slug;
-
-      // Extract description (first paragraph after title)
-      const lines = content.split('\n');
-      let description = '';
-      for (let i = 0; i < lines.length; i++) {
-        if (lines[i].startsWith('#')) continue;
-        if (lines[i].trim() && !lines[i].startsWith('---')) {
-          description = lines[i].substring(0, 200);
-          break;
-        }
-      }
-
+    for (const item of cat.pages) {
       await insert(db, {
-        title,
-        description,
-        content: content.substring(0, 2000),
-        url: `/${category}/${slug}`,
-        category: category.replace(/-/g, ' '),
+        title: item.meta.title,
+        description: item.meta.description,
+        content: item.markdown.substring(0, 2000),
+        url: item.meta.url,
+        category: cat.category,
         type: 'page',
       });
-      servicePageUrls.push(`/${category}/${slug}`);
       indexed++;
     }
   }
 
   // Index main pages
   const pages = [
+    {
+      title: CITY_FINANCES_TITLE,
+      description: CITY_FINANCES_DESCRIPTION,
+      content:
+        'Bacolod City annual financial report audit opinion Commission on Audit COA reported actual revenue expenses assets liabilities equity cash flow audit findings city finance BetterGov',
+      url: '/transparency',
+      category: 'Transparency',
+      type: 'page',
+    },
     {
       title: '2027 Department Budgets: Bacolod & NIR',
       description:
@@ -165,22 +138,31 @@ async function generateSearchIndex() {
   // Save index to dist (after vite build)
   const index = await save(db);
   writeFileSync('dist/search-index.json', JSON.stringify(index));
-  writeFileSync(
-    'dist/sitemap.xml',
-    buildSitemap({
-      categoryUrls: servicesData.categories.map(
-        (category) => `/services/${category.slug}`,
-      ),
-      guideUrls: seoGuides.map((guide) => guide.path),
-      servicePageUrls,
-    }),
-  );
+  const canonicalPaths = [
+    '/',
+    '/services',
+    '/energy',
+    '/government',
+    '/transparency',
+    '/transparency/national-projects',
+    '/transparency/department-budgets',
+    '/about',
+    '/sitemap',
+    ...seoGuides.map((guide) => guide.path),
+    ...categories.flatMap((category) => [
+      `/services/${category.slug}`,
+      ...category.pages.map((item) => item.meta.url),
+    ]),
+  ];
+  const htmlPaths = writeSiteSeoHtml(categories);
+  for (const path of canonicalPaths) {
+    if (!htmlPaths.has(path)) throw new Error(`Missing SEO HTML for ${path}`);
+  }
+  writeFileSync('dist/sitemap.xml', buildSitemap(canonicalPaths));
 
   console.log(
-    `✅ Indexed ${indexed} pages + ${servicesData.categories.length} categories + ${seoGuides.length} guides`,
+    `✅ Indexed ${indexed} pages + ${categories.length} categories + ${seoGuides.length} guides; generated ${canonicalPaths.length} canonical HTML pages`,
   );
-  writeNationalProjectsHtml();
-  writeSiteSeoHtml();
 }
 
 generateSearchIndex().catch((error) => {
@@ -188,36 +170,9 @@ generateSearchIndex().catch((error) => {
   process.exitCode = 1;
 });
 
-function buildSitemap({
-  categoryUrls,
-  guideUrls,
-  servicePageUrls,
-}: {
-  categoryUrls: string[];
-  guideUrls: string[];
-  servicePageUrls: string[];
-}) {
-  const siteUrl = 'https://betterbacolod.org';
-  const urls = [
-    { loc: '/', priority: '1.0' },
-    { loc: '/services', priority: '0.9' },
-    { loc: '/energy', priority: '0.8' },
-    { loc: '/government', priority: '0.9' },
-    { loc: '/transparency', priority: '0.9' },
-    { loc: '/transparency/national-projects', priority: '0.8' },
-    { loc: '/transparency/department-budgets', priority: '0.8' },
-    { loc: '/about', priority: '0.7' },
-    { loc: '/sitemap', priority: '0.5' },
-    ...guideUrls.map((loc) => ({ loc, priority: '0.8' })),
-    ...categoryUrls.map((loc) => ({ loc, priority: '0.7' })),
-    ...servicePageUrls.map((loc) => ({ loc, priority: '0.6' })),
-  ];
-
-  const body = urls
-    .map(
-      ({ loc, priority }) =>
-        `  <url><loc>${siteUrl}${loc}</loc><priority>${priority}</priority></url>`,
-    )
+function buildSitemap(paths: string[]) {
+  const body = paths
+    .map((path) => `  <url><loc>${siteMetadata.url}${path}</loc></url>`)
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;

@@ -1,0 +1,819 @@
+{
+  "schema": 1,
+  "entity": {
+    "name": "Bacolod City",
+    "slug": "city-bacolod-negros-occidental",
+    "psgc": "1830200000"
+  },
+  "currency": "PHP",
+  "retrievedAt": "2026-12-05T05:21:26.074Z",
+  "source": "https://audits.bettergov.ph/api/v1/lgus/city-bacolod-negros-occidental",
+  "sourceSha256": "6a11b24f8431875f9ad81e7495d4021f7b0d87291b474dc3e7be1a0e7571d772",
+  "financials": [
+    {
+      "year": 2002,
+      "standard": "NGAS",
+      "source": {
+        "file": "2002_Volume_III-B.pdf",
+        "page": 83
+      },
+      "values": {
+        "revenue": 620894500,
+        "expenses": 546888500,
+        "surplus": 73106100,
+        "assets": 1500355300,
+        "liabilities": 245550100,
+        "equity": 1254805200,
+        "netCf": null,
+        "cashBeg": null,
+        "cashEnd": null
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2003,
+      "standard": "NGAS",
+      "source": {
+        "file": "2003_Volume_III-B.pdf",
+        "page": 97
+      },
+      "values": {
+        "revenue": 651647000,
+        "expenses": 581640300,
+        "surplus": 37469000,
+        "assets": 1493095400,
+        "liabilities": 207817600,
+        "equity": 1285277700,
+        "netCf": -42942000,
+        "cashBeg": 289046900,
+        "cashEnd": 246104900
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2004,
+      "standard": "NGAS",
+      "source": {
+        "file": "2004_Volume_III-B.pdf",
+        "page": 107
+      },
+      "values": {
+        "revenue": 57984800,
+        "expenses": 48576300,
+        "surplus": 6463500,
+        "assets": 204711000,
+        "liabilities": 52543800,
+        "equity": 152167100,
+        "netCf": 12684100,
+        "cashBeg": 73250300,
+        "cashEnd": 85934400
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2005,
+      "standard": "NGAS",
+      "source": {
+        "file": "2005_Volume_III-B.pdf",
+        "page": 102
+      },
+      "values": {
+        "revenue": 707066300,
+        "expenses": 568484200,
+        "surplus": 87582200,
+        "assets": 1651297100,
+        "liabilities": 207806100,
+        "equity": 1443491000,
+        "netCf": 32105700,
+        "cashBeg": 268259700,
+        "cashEnd": 300365400
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2006,
+      "standard": "NGAS",
+      "source": {
+        "file": "2006_Volume_III-B.pdf",
+        "page": 95
+      },
+      "values": {
+        "revenue": 791539310,
+        "expenses": 537417030,
+        "surplus": 174610680,
+        "assets": 1855866500,
+        "liabilities": 239140580,
+        "equity": 1616725920,
+        "netCf": 100681500,
+        "cashBeg": 300365410,
+        "cashEnd": 401046910
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2007,
+      "standard": "NGAS",
+      "source": {
+        "file": "2007_Volume_III-B.pdf",
+        "page": 98
+      },
+      "values": {
+        "revenue": 881348390,
+        "expenses": 679584810,
+        "surplus": 117847970,
+        "assets": 2228172330,
+        "liabilities": 559492920,
+        "equity": 1668679400,
+        "netCf": 102668810,
+        "cashBeg": 372992020,
+        "cashEnd": 475660830
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2008,
+      "standard": "NGAS",
+      "source": {
+        "file": "2008_Volume_III.pdf",
+        "page": 214
+      },
+      "values": {
+        "revenue": 961734000,
+        "expenses": 817440000,
+        "surplus": 144294000,
+        "assets": 2622858000,
+        "liabilities": 825146000,
+        "equity": 1797712000,
+        "netCf": 42250000,
+        "cashBeg": 475661000,
+        "cashEnd": 517910000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2011,
+      "standard": "NGAS",
+      "source": {
+        "file": "2011_Volume_III-A.pdf",
+        "page": 254
+      },
+      "values": {
+        "revenue": 1286230000,
+        "expenses": 1065520000,
+        "surplus": 220710000,
+        "assets": 3361464000,
+        "liabilities": 1233652000,
+        "equity": 2127812000,
+        "netCf": 130328000,
+        "cashBeg": 519456000,
+        "cashEnd": 649784000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2012,
+      "standard": "NGAS",
+      "source": {
+        "file": "2012_Volume_III.pdf",
+        "page": 330
+      },
+      "values": {
+        "revenue": 1507126000,
+        "expenses": 1214606000,
+        "surplus": 292520000,
+        "assets": 3587445000,
+        "liabilities": 1272321000,
+        "equity": 2315124000,
+        "netCf": 144221000,
+        "cashBeg": 649784000,
+        "cashEnd": 794005000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2013,
+      "standard": "NGAS",
+      "source": {
+        "file": "2013_Volume_III.pdf",
+        "page": 86
+      },
+      "values": {
+        "revenue": 1423146000,
+        "expenses": 1311979000,
+        "surplus": 111167000,
+        "assets": 3423384000,
+        "liabilities": 1150612000,
+        "equity": 2272772000,
+        "netCf": -119771000,
+        "cashBeg": 794005000,
+        "cashEnd": 674234000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2014,
+      "standard": "NGAS",
+      "source": {
+        "file": "2014_Volume_I.pdf",
+        "page": 98
+      },
+      "values": {
+        "revenue": 1544121000,
+        "expenses": 1255254000,
+        "surplus": 288867000,
+        "assets": 3665093000,
+        "liabilities": 1142744000,
+        "equity": 2522348000,
+        "netCf": 232292000,
+        "cashBeg": 674234000,
+        "cashEnd": 906526000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2015,
+      "standard": "PPSAS",
+      "source": {
+        "file": "2015_Volume_I.pdf",
+        "page": 155
+      },
+      "values": {
+        "revenue": 1699433000,
+        "expenses": 1555913000,
+        "surplus": 143519000,
+        "assets": 3727439000,
+        "liabilities": 1097043000,
+        "equity": 2630395000,
+        "netCf": -375989000,
+        "cashBeg": 906526000,
+        "cashEnd": 530537000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2016,
+      "standard": "PPSAS",
+      "source": {
+        "file": "2016_Volume_I.pdf",
+        "page": 128
+      },
+      "values": {
+        "revenue": 1830734000,
+        "expenses": 1671559000,
+        "surplus": 159175000,
+        "assets": 4443895000,
+        "liabilities": 1203707000,
+        "equity": 3240189000,
+        "netCf": 218345000,
+        "cashBeg": 530537000,
+        "cashEnd": 748882000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2017,
+      "standard": "PPSAS",
+      "source": {
+        "file": "2017_Volume_I.pdf",
+        "page": 130
+      },
+      "values": {
+        "revenue": 1978368000,
+        "expenses": 1733052000,
+        "surplus": 245316000,
+        "assets": 4811929000,
+        "liabilities": 1320143000,
+        "equity": 3491786000,
+        "netCf": 298137000,
+        "cashBeg": 746038000,
+        "cashEnd": 1044175000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2018,
+      "standard": "PPSAS",
+      "source": {
+        "file": "2018_Volume_I.pdf",
+        "page": 132
+      },
+      "values": {
+        "revenue": 2322672000,
+        "expenses": 2012937000,
+        "surplus": 309735000,
+        "assets": 5138397000,
+        "liabilities": 1316353000,
+        "equity": 3822044000,
+        "netCf": -197885000,
+        "cashBeg": 1044175000,
+        "cashEnd": 846291000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2019,
+      "standard": "PPSAS",
+      "source": {
+        "file": "2019_Volume_I.pdf",
+        "page": 115
+      },
+      "values": {
+        "revenue": 2511379000,
+        "expenses": 2216143000,
+        "surplus": 295236000,
+        "assets": 5674318000,
+        "liabilities": 1518044000,
+        "equity": 4156273000,
+        "netCf": 353070000,
+        "cashBeg": 846291000,
+        "cashEnd": 1199361000
+      },
+      "revenueIncludesTransfers": true
+    },
+    {
+      "year": 2020,
+      "standard": "IPSAS",
+      "source": {
+        "file": "2020_Volume_I.pdf",
+        "page": 130
+      },
+      "values": {
+        "revenue": 2654663000,
+        "expenses": 2368956000,
+        "surplus": 228527000,
+        "assets": 6394550000,
+        "liabilities": 2024277000,
+        "equity": 4370274000,
+        "netCf": 11381000,
+        "cashBeg": 1199361000,
+        "cashEnd": 1210742000
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2021,
+      "standard": "IPSAS",
+      "source": {
+        "file": "2021_Volume_I.pdf",
+        "page": 117
+      },
+      "values": {
+        "revenue": 2750377000,
+        "expenses": 2675425000,
+        "surplus": 67131000,
+        "assets": 7153131000,
+        "liabilities": 2637234000,
+        "equity": 4515897000,
+        "netCf": 332118000,
+        "cashBeg": 1210742000,
+        "cashEnd": 1542860000
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2022,
+      "standard": "IPSAS",
+      "source": {
+        "file": "2022_Volume_I.pdf",
+        "page": 121
+      },
+      "values": {
+        "revenue": 3447409000,
+        "expenses": 2746868000,
+        "surplus": 676907000,
+        "assets": 8098544000,
+        "liabilities": 2931823000,
+        "equity": 5166721000,
+        "netCf": 102513000,
+        "cashBeg": 1542860000,
+        "cashEnd": 1645373000
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2023,
+      "standard": "IPSAS",
+      "source": {
+        "file": "2023_Volume_I.pdf",
+        "page": 175
+      },
+      "values": {
+        "revenue": 3323317000,
+        "expenses": 2512538000,
+        "surplus": 662121000,
+        "assets": 10343311000,
+        "liabilities": 4296635000,
+        "equity": 6046676000,
+        "netCf": 884328000,
+        "cashBeg": 1645373000,
+        "cashEnd": 2529701000
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2024,
+      "standard": "IPSAS",
+      "source": {
+        "file": "2024_Volume_I.pdf",
+        "page": 181
+      },
+      "values": {
+        "revenue": 3467019000,
+        "expenses": 3050911000,
+        "surplus": 326173000,
+        "assets": 11759494000,
+        "liabilities": 5313923000,
+        "equity": 6445571000,
+        "netCf": -66641000,
+        "cashBeg": 2529701000,
+        "cashEnd": 2463060000
+      },
+      "revenueIncludesTransfers": false
+    },
+    {
+      "year": 2025,
+      "standard": "IPSAS",
+      "source": {
+        "file": "2025_Volume_I.pdf",
+        "page": 209
+      },
+      "values": {
+        "revenue": 3869520000,
+        "expenses": 3608591000,
+        "surplus": 142491000,
+        "assets": 11043406000,
+        "liabilities": 6637020000,
+        "equity": 4406386000,
+        "netCf": 333416000,
+        "cashBeg": 2463060000,
+        "cashEnd": 2796476000
+      },
+      "revenueIncludesTransfers": false
+    }
+  ],
+  "opinions": [
+    {
+      "year": 2008,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2008_Volume_III.pdf",
+        "page": 215
+      },
+      "findings": []
+    },
+    {
+      "year": 2012,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2012_Volume_III.pdf",
+        "page": 330
+      },
+      "findings": []
+    },
+    {
+      "year": 2017,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2017_Volume_II.pdf",
+        "page": 472
+      },
+      "findings": [
+        {
+          "category": "PPE & Land",
+          "text": "The General Service Officer failed to update entries in Property, Plant and Equipment cards, hence there was no reconciliation of account balances shown in the Annual Physical Inventory Report (APIR) at P669,023,577.70 and in the financial statements and subsidiary ledgers maintained in the City Accountant's Office amounting to P730,429,634.60, thus rendering the correctness of PPE account balances as of December 31, 2017, doubtful.",
+          "page": 472
+        },
+        {
+          "category": "PPE & Land",
+          "text": "The Construction in Progress balance of P408,092,825.21 per records of the City Accounting differs from the amount of CIP projects reported by the City Engineer's Office of P17,648,074.79 due to delay of the City Engineering Office in rendering report on completed projects and the absence of regular reconciliation between the records of the two concerned offices.",
+          "page": 472
+        },
+        {
+          "category": "Receivables & Taxes",
+          "text": "Financial assistance totaling P 5,195,000.00 granted to six leagues/federations in prior years remained outstanding for over 1 year as of December 31, 2017, contrary to the terms in the Memorandum of Agreement hence, the implementation on the intended purpose could not be ascertained and exposed the fund to possible loss. Non-liquidation of utilized financial assistanceresulted to overstatement of Other Receivables account hence, affecting fair presentation of financial statements.",
+          "page": 472
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Fund transfers/financial assistance to barangays totatling P2,600,000.00 for CY 2017 and prior years' fund transfers of P6,794,757.28 remained unliquidated as of December 31, 2017, although the purposes or activities had already been implemented/completed.",
+          "page": 472
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Financial assistance totaling P27,824,576.59 granted to 45 NGOs/POs remained unliquidated as of December 31, 2017. December 31, 2017, remained unliquidated.",
+          "page": 472
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Advances to Officers and Employees and Special Disbursing Officers which have accumulated to P32,227,227.62 as of December 31, 2017, remained unliquidated.",
+          "page": 472
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Management has still not implemented our CY 2012 recommendation to reconcile the Inventories totaling P144,481,567.04 as of December 31, 2017 making the inventory figures doubtful; and,",
+          "page": 473
+        },
+        {
+          "category": "Financial Reporting & Other",
+          "text": "The Investment in Stocks and Other Investments totaling P2,768,143.96 still have no documents to support the veracity of the amount.",
+          "page": 473
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2019_Volume_II.pdf",
+        "page": 438
+      },
+      "findings": [
+        {
+          "category": "PPE & Land",
+          "text": "Property cards for Property, Plant and Equipment of the General Services Office (GSO) were not reconciled with balances shown in Report on Physical Count in the total amount ₱50.048 million.",
+          "page": 438
+        },
+        {
+          "category": "Financial Reporting & Other",
+          "text": "Reconciliation of on-going projects between Accomplishment Report of the City Engineer’s Office and records in the Office of the City Accountant was not regularly conducted, resulting to a net discrepancy amounting to ₱325.071 million.",
+          "page": 438
+        },
+        {
+          "category": "Financial Reporting & Other",
+          "text": "Projects reported to have started in CY 2016 with the total appropriation of ₱31.850 million remained not fully implemented as of December 31, 2019, depriving the constituents of the benefits due from the said projects.",
+          "page": 438
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Advances to Officers and Employees for operating expenses and travel amounting to ₱57.814 million remained unliquidated as of December 31, 2019.",
+          "page": 438
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Financial assistance granted to 30 NGOs/POs amounting to ₱6.891 million remained unliquidated as of December 31, 2019, in view of the absence of officer in-charge/office in the regular monitoring and inspection of project implementation.",
+          "page": 438
+        },
+        {
+          "category": "Financial Reporting & Other",
+          "text": "Financial assistance granted to eight leagues/federations in the total amount of ₱4.174 million remained outstanding as of December 31, 2019, contrary to the terms of the Memorandum of Agreement (MOA) entered into by the City of Bacolod to Leagues/Federations, exposing government funds to possible loss or misappropriation.",
+          "page": 438
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Financial assistance to barangays amounting to ₱7.383 million remained unliquidated from 31 days to over seven years as of December 31, 2019, although the purposes or activities had already been implemented/completed contrary to the Memorandum of Agreement resulting to overstatement of asset and understatement of expenses, and exposed fund to possible loss or misappropriation.",
+          "page": 438
+        },
+        {
+          "category": "Receivables & Taxes",
+          "text": "Dormant Other Receivables accounts of ₱4.150 million were not regularly validated as to existing conditions for possible write-off in accordance with specific guidelines in COA Circular No. 2016-005 dated December 19, 2016.",
+          "page": 439
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Procured supplies and materials with total cost of ₱28.195 million were directly charged to expense account instead of inventory account, thus, overstating expenses account while understating assets account",
+          "page": 439
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Non-maintenance of stock cards for Office Supplies Inventory and Other Supplies and Materials Inventory of ₱18.606 million and ₱11.414 million, respectively, in the General Fund as of December 31, 2019, hence, correctness of these inventory accounts balances could not be ascertained.",
+          "page": 439
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2020_Volume_II.pdf",
+        "page": 607
+      },
+      "findings": [
+        {
+          "category": "Cash & Bank",
+          "text": "Enforcement of collection and cancellation of official receipts for dishonored checks with a total amount of ₱1,026,569.35 were not made resulting to overstatement of “Cash In Vault” and “Government Equity” accounts.",
+          "page": 607
+        },
+        {
+          "category": "Cash & Bank",
+          "text": "Reconciling items of ₱15,395,205.54 as reflected in the Monthly Bank Reconciliation Statements as of December 31, 2020 remained unadjusted per books, thus, rendering the accuracy and propriety of the Cash in Bank – Local Currency, Current Account doubtful.",
+          "page": 607
+        },
+        {
+          "category": "Receivables & Taxes",
+          "text": "Receivable accounts totaling ₱19,344,238.97 remained dormant, thus, affecting the fair presentation of the accounts in the financial statements",
+          "page": 607
+        },
+        {
+          "category": "Receivables & Taxes",
+          "text": "Various unserviceable Furniture, Fixtures and Other Equipment, including Motor Vehicles with acquisition cost of ₱26,190,301.69 are still carried in the books and were not disposed of and derecognized, thus, misstating the related fixed asset accounts in the financial statements.",
+          "page": 607
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2021_Volume_II.pdf",
+        "page": 543
+      },
+      "findings": [
+        {
+          "category": "Payables & Inter-Fund",
+          "text": "Three bank accounts with total balance of ₱3,343,651.76 have been inactive for several years, reaching dormancy, thus, putting the government fund to unnecessary depletion due to bank-imposed charges and the eventual loss of LGU’s right and ownership as provided under Bangko Sentral ng Pilipinas (BSP) Circular Letter No. CL-2008-054 dated August 29, 2008.",
+          "page": 543
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Financial assistance granted to barangays totaling ₱7,623,134.00 remained unliquidated as of December 31, 2021, although the purpose or activities had already been implemented/completed contrary to the Memorandum of Agreement resulting in overstatement of receivables and understatement of expenses, and exposing the fund to possible loss or misappropriation.",
+          "page": 543
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Cash Advances amounting to ₱16,000,006.00 for emergency relief and response services to COVID-19 remained unliquidated as of December 31, 2021 contrary to the provisions of Section 5.8 of COA Circular No. 97-002 dated February 10, 1997, thereby exposing fund to possible loss or misuse.",
+          "page": 543
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Reliability and existence of Inventory accounts totaling ₱99,358,684.29 as of December 31, 2021 could not be ascertained due to non-conduct of periodic physical count and non-maintenance of supplies stock cards contrary to pertinent provisions of the Manual on the New Government Accounting System (MNGAS) for Local Government Units (LGUs).",
+          "page": 543
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Existence, accuracy and completeness of the Property, Plant and Equipment (PPE) accounts totaling ₱3,396,764,397.18 could not be ascertained due to discrepancies noted in audit contrary to Sections 4(e) and 124, Volume I and Sections 13, 15 and 45, Volume II of the Manual on the New Government Accounting System (MNGAS) for Local Government Units (LGUs), rendering the PPE account balances unreliable and doubtful.",
+          "page": 543
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Various unserviceable properties with total acquisition cost of ₱14,883,684.78 were not disposed contrary to Section 167, Rule 22, Title V of COA Circular No. 92-386 dated October 20, 1992, resulting in the overstatement of PPE accounts and depriving the City of possible additional income.",
+          "page": 544
+        },
+        {
+          "category": "Financial Reporting & Other",
+          "text": "Advance payment for the purchase of COVID-19 vaccines amounting to ₱31,219,500.00 were erroneously recorded as expense contrary to COA Circular No. 2015-009 dated December 1, 2015, resulting in overstatement of expense account and understatement of prepayments account; and,",
+          "page": 544
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Procured COVID-19 vaccines amounting to ₱33,790,322.75 were not recorded as inventory but charged as expense, contrary to the pertinent provisions of International Public Sector Accounting Standard (IPSAS 12) and Manual on the New Government Accounting System (MNGAS) for Local Government Units (LGUs) Volume I, thus, resulting in overstatement of the expense account, understatement of the asset accounts and non-determination of the ending inventory.",
+          "page": 544
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2022_Volume_II.pdf",
+        "page": 232
+      },
+      "findings": [
+        {
+          "category": "PPE & Land",
+          "text": "Property, Plant and Equipment includes balances with no details.",
+          "page": 232
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Inventory expenses totaling ₱110.533 million were not recognized in the books.",
+          "page": 232
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Non-recognition of inventory costing ₱12.442 million and the related expenses upon issuance.",
+          "page": 232
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Cash advances totaling ₱15.449 million were not liquidated before year-end.",
+          "page": 232
+        },
+        {
+          "category": "Payables & Inter-Fund",
+          "text": "Confidential Expenses totaling ₱5.003 million were erroneously recognized as an expense and accounts payable.",
+          "page": 232
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2023_Volume_II.pdf",
+        "page": 214
+      },
+      "findings": [
+        {
+          "category": "Cash & Bank",
+          "text": "Stale checks totaling ₱13.404 million remained outstanding, thus Cash in Bank and Accounts Payable accounts were understated.",
+          "page": 214
+        },
+        {
+          "category": "Cash & Bank",
+          "text": "Long outstanding reconciling items were not adjusted at year-end; thus, Cash in Bank account was understated by ₱176,305.78.",
+          "page": 214
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Non-recognition of inventory costing ₱12.442 million and the related expenses upon issuance",
+          "page": 215
+        },
+        {
+          "category": "Trust & Special Funds",
+          "text": "The transfer of unexpended balance of CY 2023 LDRRMF totaling ₱66.826 million were not recorded in the Trust Fund books, thus Cash and Liability accounts were understated at year-end.",
+          "page": 215
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2024_Volume_II.pdf",
+        "page": 283
+      },
+      "findings": [
+        {
+          "category": "Cash & Bank",
+          "text": "Cash reconciling items in the BRS totaling ₱8.343 million were not adjusted in the books due to unavailability of records, thereby understating the Cash in Bank- LCCA by ₱7.127 million.",
+          "page": 283
+        },
+        {
+          "category": "Financial Reporting & Other",
+          "text": "Various checks amounting to ₱103.570 million which were unreleased as of December 31, 2024, were not adjusted back to the appropriate cash and liability accounts resulting in understatement of their year-end balances.",
+          "page": 283
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "The accuracy and existence of Inventory accounts totaling ₱176.120 million as of December 31, 2024 is doubtful due to the dormant and unreconciled balances of ₱138.387 million which were not timely recognized in the books due to the non-conduct of periodic physical count, leading to overstated Inventory and understated Expense accounts.",
+          "page": 283
+        },
+        {
+          "category": "PPE & Land",
+          "text": "The validity and reliability of the ₱1.614 billion Land account is doubtful due to: a. ₱2.506 million recorded in the books but not in the CGSO; b. Unreconciled beginning balance with no details of ₱248.48; and c. Inclusion of ₱59.737 million in land without TCTs.",
+          "page": 283
+        },
+        {
+          "category": "PPE & Land",
+          "text": "A completed infrastructure project amounting to ₱12.770 million was not recognized as Property, Plant and Equipment (PPE) in the books due to oversight resulting in the understatement of the corresponding PPE account and non-recording of the depreciation expense.",
+          "page": 283
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Completed projects totaling ₱778.714 million were not yet closed to the appropriate asset account as of December 31, 2024 due to oversight resulting to: a. Overstatement of the CIP accounts; b. Understatement of the corresponding PPE accounts; and c. Non-recognition of the depreciation expense thereof.",
+          "page": 283
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "opinion": "Qualified",
+      "source": {
+        "file": "2025_Volume_II.pdf",
+        "page": 246
+      },
+      "findings": [
+        {
+          "category": "Cash & Bank",
+          "text": "Cash reconciling items in the BRS totaling ₱2.125 million were not adjusted in the books due to unavailability of records, thereby understating the Cash in Bank- Local Currency Current Account (CIB-LCCA) by ₱1.179 million.",
+          "page": 246
+        },
+        {
+          "category": "Financial Reporting & Other",
+          "text": "Various checks amounting to ₱101.924 million which were unreleased as of December 31, 2025, were not adjusted back to the appropriate cash and liability accounts resulting in understatement of their year-end balances.",
+          "page": 246
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Non-reconciliation between the accounting records and the physical count of five PPE accounts reflecting a difference of ₱256.085 million, no inventory conducted on the 31 PPE accounts totaling ₱7.353 billion, inclusion of PPE balances with no details amounting to ₱366.423 million and inclusion of items below the capitalization threshold rendered the existence and accuracy of the year-end PPE accounts doubtful.",
+          "page": 246
+        },
+        {
+          "category": "Payables & Inter-Fund",
+          "text": "Infrastructure projects with progress billings totaling ₱132.534 million were not recorded in the books as CIP as of December 31, 2025 due to oversight resulting in the understatement of the CIP accounts.",
+          "page": 246
+        },
+        {
+          "category": "Advances & Liquidations",
+          "text": "Cash advances for salaries, travel and operating expenses amounting to ₱83.800 million, remained unliquidated as of year-end thereby overstating the asset accounts and understating the corresponding expense accounts.",
+          "page": 246
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Physical count of Inventories totaling ₱33.121 million was not conducted due to oversight, thus errors and misstatements were not timely detected, affecting the existence, completeness and accuracy of the Inventory accounts.",
+          "page": 246
+        },
+        {
+          "category": "Payables & Inter-Fund",
+          "text": "The accuracy and reliability of the account Due to NGAs amounting to ₱18.374 million as at December 31, 2025 cannot be ascertained due to: (a) Inclusion of dormant accounts in the amount of ₱5.068 million; (b) Unreturned fund transfers totaling ₱0.621 million; and (c) Erroneous recording of ₱8.582 million.",
+          "page": 246
+        },
+        {
+          "category": "Payables & Inter-Fund",
+          "text": "The Other Payables account amounting to ₱710.261 million consists of negative balances totaling ₱28.700 million, indicating accumulated errors in the recording of transactions which rendered the account balance doubtful and unreliable.",
+          "page": 246
+        }
+      ]
+    }
+  ]
+}
