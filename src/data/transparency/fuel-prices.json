@@ -2,6 +2,101 @@
   "placeholder": false,
   "snapshots": [
     {
+      "id": "fp-2026-12-08-gas91",
+      "date": "2026-12-08",
+      "fuelType": "Gasoline RON 91",
+      "priceMin": 67.2,
+      "priceAvg": 67.65,
+      "priceMax": 68.5,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 67.2,
+          "priceMax": 67.3
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 67.6,
+          "priceMax": 68.5
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-12-08-gas95",
+      "date": "2026-12-08",
+      "fuelType": "Gasoline RON 95",
+      "priceMin": 68.2,
+      "priceAvg": 71.88,
+      "priceMax": 82.4,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 68.2,
+          "priceMax": 68.3
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 68.6,
+          "priceMax": 82.4
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-12-08-gas97",
+      "date": "2026-12-08",
+      "fuelType": "Gasoline RON 97",
+      "priceMin": 101.4,
+      "priceAvg": 101.4,
+      "priceMax": 101.4,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "PETRON",
+          "priceMin": 101.4,
+          "priceMax": 101.4
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-12-08-dsl",
+      "date": "2026-12-08",
+      "fuelType": "Diesel",
+      "priceMin": 67.5,
+      "priceAvg": 80.28,
+      "priceMax": 85.5,
+      "stationCount": 2,
+      "byStation": [
+        {
+          "station": "CALTEX",
+          "priceMin": 84.6,
+          "priceMax": 85.5
+        },
+        {
+          "station": "PETRON",
+          "priceMin": 67.5,
+          "priceMax": 83.5
+        }
+      ]
+    },
+    {
+      "id": "fp-2026-12-08-dslplus",
+      "date": "2026-12-08",
+      "fuelType": "Diesel Plus",
+      "priceMin": 85.4,
+      "priceAvg": 85.4,
+      "priceMax": 85.4,
+      "stationCount": 1,
+      "byStation": [
+        {
+          "station": "PETRON",
+          "priceMin": 85.4,
+          "priceMax": 85.4
+        }
+      ]
+    },
+    {
       "id": "fp-2026-12-01-gas91",
       "date": "2026-12-01",
       "fuelType": "Gasoline RON 91",
@@ -5140,6 +5235,7 @@
       "Diesel Plus"
     ],
     "weeks": [
+      "2026-12-08",
       "2026-12-01",
       "2026-11-24",
       "2026-11-17",
@@ -5188,13 +5284,13 @@
     "brands": ["CALTEX", "PETRON"]
   },
   "stats": {
-    "latestWeek": "2026-12-01",
-    "weeksTracked": 44,
+    "latestWeek": "2026-12-08",
+    "weeksTracked": 45,
     "fuelTypes": 5,
     "stationsSurveyed": 2
   },
   "source": "DOE Oil Industry Management Bureau",
   "sourceUrl": "https://doe.gov.ph/data-and-prices/liquid-fuels/retail-pump-prices/visayas-pump-prices",
   "contributor": "Shiro_Oni",
-  "lastUpdated": "2026-12-01"
+  "lastUpdated": "2026-12-08"
 }
